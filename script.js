@@ -237,27 +237,6 @@ if (feedbackForm) {
         feedbackForm.reset();
     });
 }
-// 1. Переключение темы
-const themeButton = document.getElementById("themeToggle");
-
-if (themeButton) {
-    if (localStorage.getItem("siteTheme") === "light") {
-        document.body.classList.add("light-theme");
-        themeButton.textContent = "🌙 Тёмная тема";
-    }
-
-    themeButton.addEventListener("click", function () {
-        document.body.classList.toggle("light-theme");
-
-        const isLight = document.body.classList.contains("light-theme");
-
-        localStorage.setItem("siteTheme", isLight ? "light" : "dark");
-
-        themeButton.textContent = isLight
-            ? "🌙 Тёмная тема"
-            : "☀️ Светлая тема";
-    });
-}
 
 // 2. Счётчик проектов
 const projectCards = document.querySelectorAll(".project-card");
