@@ -414,3 +414,153 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+// Электронная библиотека — SQL
+
+let books = [
+    { id: 1, title: "1984", author: "Джордж Оруэлл", genre: "Антиутопия", year: 1949 },
+    { id: 2, title: "Мастер и Маргарита", author: "Михаил Булгаков", genre: "Роман", year: 1967 },
+    { id: 3, title: "Преступление и наказание", author: "Фёдор Достоевский", genre: "Роман", year: 1866 },
+    { id: 4, title: "Гарри Поттер", author: "Джоан Роулинг", genre: "Фэнтези", year: 1997 },
+    { id: 5, title: "Маленький принц", author: "Антуан де Сент-Экзюпери", genre: "Сказка", year: 1943 },
+    { id: 6, title: "Война и мир", author: "Лев Толстой", genre: "Роман", year: 1869 },
+    { id: 7, title: "Шерлок Холмс", author: "Артур Конан Дойл", genre: "Детектив", year: 1892 },
+    { id: 8, title: "Алхимик", author: "Пауло Коэльо", genre: "Приключения", year: 1988 },
+    { id: 9, title: "Дюна", author: "Фрэнк Герберт", genre: "Фантастика", year: 1965 },
+    { id: 10, title: "Цветы для Элджернона", author: "Дэниел Киз", genre: "Фантастика", year: 1966 }
+];
+
+function renderBooks(list = books) {
+    const table = document.getElementById("booksTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    list.forEach(book => {
+        const row = document.createElement("tr");
+
+        [book.id, book.title, book.author, book.genre, book.year]
+            .forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Удалить";
+        deleteButton.onclick = () => removeBook(book.id);
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+        table.appendChild(row);
+    });
+
+    document.getElementById("bookCount").textContent = books.length;
+}
+
+function showMessage(message) {
+    document.getElementById("sqlMessage").textContent = message;
+}
+
+function showAllBooks() {
+    renderBooks();
+    showMessage("Показаны все книги.");
+}
+
+function searchBooks() {
+    const search = document.getElementById("searchBook")
+        .value.toLowerCase();
+
+    const year = document.getElementById("filterYear").value;
+
+    const result = books.filter(book => {
+        const matchesSearch =
+            book.title.toLowerCase().includes(search) ||
+            book.author.toLowerCase().includes(search);
+
+        const matchesYear = !year || book.year == year;
+
+        return matchesSearch && matchesYear;
+    });
+
+    renderBooks(result);
+    showMessage("Найдено книг: " + result.length);
+}
+
+function sortBooks() {
+    const sorted = [...books].sort((a, b) =>
+        a.title.localeCompare(b.title, "ru")
+    );
+
+    renderBooks(sorted);
+    showMessage("Книги отсортированы по названию.");
+}
+
+function showNewest() {
+    const newest = [...books]
+        .sort((a, b) => b.year - a.year)
+        .slice(0, 5);
+
+    renderBooks(newest);
+    showMessage("Показаны 5 самых новых книг.");
+}
+
+function addBook() {
+    const title = document.getElementById("newTitle").value.trim();
+    const author = document.getElementById("newAuthor").value.trim();
+    const genre = document.getElementById("newGenre").value.trim();
+    const year = Number(document.getElementById("newYear").value);
+
+    if (!title || !author || !genre || !year) {
+        showMessage("Заполните все поля!");
+        return;
+    }
+
+    const newBook = {
+        id: Math.max(0, ...books.map(book => book.id)) + 1,
+        title,
+        author,
+        genre,
+        year
+    };
+
+    books.push(newBook);
+
+    renderBooks();
+    showMessage("Книга успешно добавлена!");
+
+    document.getElementById("newTitle").value = "";
+    document.getElementById("newAuthor").value = "";
+    document.getElementById("newGenre").value = "";
+    document.getElementById("newYear").value = "";
+}
+
+function removeBook(id) {
+    books = books.filter(book => book.id !== id);
+
+    renderBooks();
+    showMessage("Книга удалена из списка.");
+}
+
+function updateThreeBooks() {
+    const firstThree = books.slice(0, 3);
+
+    firstThree.forEach(book => {
+        book.genre = "Обновлённый жанр";
+    });
+
+    renderBooks();
+    showMessage("Обновлены данные трёх книг.");
+}
+
+function deleteTwoBooks() {
+    books = books.filter(book => book.id !== 9 && book.id !== 10);
+
+    renderBooks();
+    showMessage("Удалены книги с ID 9 и 10.");
+}
+
+// Запуск библиотеки
+document.addEventListener("DOMContentLoaded", renderBooks);
