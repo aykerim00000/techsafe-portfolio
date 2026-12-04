@@ -186,9 +186,9 @@ function filterRecords() {
     };
 }
 
-document.getElementById("recordSearch").addEventListener("input", filterRecords);
-document.getElementById("recordFilter").addEventListener("change", filterRecords);
-document.getElementById("refreshRecords").addEventListener("click", filterRecords);
+document.getElementById("recordSearch")?.addEventListener("input", filterRecords);
+document.getElementById("recordFilter")?.addEventListener("change", filterRecords);
+document.getElementById("refreshRecords")?.addEventListener("click", filterRecords);
 
 if ("indexedDB" in window) {
     openDatabase();
