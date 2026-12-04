@@ -2226,7 +2226,35 @@ title.textContent = "Новый заголовок";</pre>
 
     <div class="sql-queries">
         <h3>Примеры SQL-запросов</h3>
+<details class="sql-examples">
+    <summary>Примеры SQL-запросов</summary>
 
+    <pre><code>
+-- Просмотр всех книг
+SELECT * FROM Books;
+
+-- Поиск по автору
+SELECT * FROM Books
+WHERE author = 'Джордж Оруэлл';
+
+-- Фильтр по году
+SELECT * FROM Books
+WHERE year > 2000;
+
+-- Сортировка по названию
+SELECT * FROM Books
+ORDER BY title ASC;
+
+-- Пять самых новых книг
+SELECT * FROM Books
+ORDER BY year DESC
+LIMIT 5;
+
+-- Подсчёт книг
+SELECT COUNT(*) FROM Books;
+    </code></pre>
+
+</details>
         <pre><code>-- Просмотр всех книг
 SELECT * FROM Books;
 
