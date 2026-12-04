@@ -917,3 +917,32 @@ main.container {
         width: 100%;
     }
 }
+.sql-examples {
+    width: 100%;
+    margin-bottom: 20px;
+    border: 1px solid #29415d;
+    border-radius: 12px;
+    background: #0b1728;
+    overflow: hidden;
+}
+
+.sql-examples summary {
+    padding: 16px 22px;
+    color: #8ee6cb;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.sql-examples pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    color: #8ee6cb;
+    border-top: 1px solid #29415d;
+    white-space: pre-wrap;
+}
+
+.sql-examples code {
+    font-family: Consolas, monospace;
+}
