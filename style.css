@@ -946,3 +946,11 @@ main.container {
 .sql-examples code {
     font-family: Consolas, monospace;
 }
+#database,
+#contact {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+}
