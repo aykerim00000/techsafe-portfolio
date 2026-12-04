@@ -2153,7 +2153,113 @@ title.textContent = "Новый заголовок";</pre>
     </details>
     </div>
 </section>
+<section class="sql-library" id="sql-library">
+    <div class="sql-header">
+        <span class="sql-label">ПРАКТИЧЕСКАЯ РАБОТА</span>
+        <h2>Электронная библиотека</h2>
+        <p>Работа с базой данных SQLite и SQL-запросами</p>
+    </div>
 
+    <div class="sql-stats">
+        <div class="sql-stat">
+            <span id="bookCount">10</span>
+            <p>Всего книг</p>
+        </div>
+        <div class="sql-stat">
+            <span>SQLite</span>
+            <p>База данных</p>
+        </div>
+        <div class="sql-stat">
+            <span>SQL</span>
+            <p>Язык запросов</p>
+        </div>
+    </div>
+
+    <div class="sql-controls">
+        <input type="text" id="searchBook"
+               placeholder="Поиск по названию или автору">
+
+        <input type="number" id="filterYear"
+               placeholder="Фильтр по году">
+
+        <button onclick="searchBooks()">Найти</button>
+        <button onclick="showAllBooks()">Показать все</button>
+        <button onclick="sortBooks()">Сортировать</button>
+        <button onclick="showNewest()">5 новых книг</button>
+    </div>
+
+    <div class="sql-table-wrapper">
+        <table class="sql-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Жанр</th>
+                    <th>Год</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="booksTable"></tbody>
+        </table>
+    </div>
+
+    <div class="sql-actions">
+        <h3>Управление базой данных</h3>
+
+        <div class="sql-add-form">
+            <input type="text" id="newTitle" placeholder="Название книги">
+            <input type="text" id="newAuthor" placeholder="Автор">
+            <input type="text" id="newGenre" placeholder="Жанр">
+            <input type="number" id="newYear" placeholder="Год">
+
+            <button onclick="addBook()">Добавить книгу</button>
+        </div>
+
+        <div class="sql-buttons">
+            <button onclick="updateThreeBooks()">Обновить 3 книги</button>
+            <button onclick="deleteTwoBooks()">Удалить 2 книги</button>
+        </div>
+
+        <p id="sqlMessage">База данных готова к работе.</p>
+    </div>
+
+    <div class="sql-queries">
+        <h3>Примеры SQL-запросов</h3>
+
+        <pre><code>-- Просмотр всех книг
+SELECT * FROM Books;
+
+-- Поиск по автору
+SELECT * FROM Books
+WHERE author = 'Джордж Оруэлл';
+
+-- Фильтр по году
+SELECT * FROM Books
+WHERE year > 2000;
+
+-- Сортировка по названию
+SELECT * FROM Books
+ORDER BY title ASC;
+
+-- Пять самых новых книг
+SELECT * FROM Books
+ORDER BY year DESC
+LIMIT 5;
+
+-- Подсчёт книг
+SELECT COUNT(*) FROM Books;
+
+-- Обновление записи
+UPDATE Books
+SET genre = 'Фантастика'
+WHERE id = 1;
+
+-- Удаление записи
+DELETE FROM Books
+WHERE id = 9;</code></pre>
+    </div>
+</section>
 <section id="database" class="portfolio-section">
   <div class="section-heading">
     <span class="eyebrow">LOCAL DATABASE</span>
