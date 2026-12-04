@@ -703,3 +703,184 @@ main.container {
         grid-template-columns: 1fr;
     }
 }
+/* SQL — Электронная библиотека */
+
+.sql-library {
+    width: 100%;
+    margin: 50px auto;
+    padding: 35px;
+    background: #101d30;
+    border: 1px solid #263d59;
+    border-radius: 18px;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.sql-header {
+    margin-bottom: 30px;
+}
+
+.sql-label {
+    color: #69a9ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.sql-header h2 {
+    font-size: 30px;
+    margin: 12px 0;
+    color: #69a9ff;
+}
+
+.sql-header p {
+    color: #aabbd0;
+}
+
+.sql-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.sql-stat {
+    flex: 1;
+    min-width: 130px;
+    padding: 20px;
+    background: #192b43;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.sql-stat span {
+    display: block;
+    color: #69a9ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.sql-stat p {
+    color: #b9c8d9;
+    margin-bottom: 0;
+}
+
+.sql-controls,
+.sql-add-form,
+.sql-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.sql-library input {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px;
+    border: 1px solid #38516e;
+    border-radius: 8px;
+    background: #192b43;
+    color: white;
+    box-sizing: border-box;
+}
+
+.sql-library button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #245b91;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sql-library button:hover {
+    background: #367fc2;
+    transform: translateY(-2px);
+}
+
+.sql-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+.sql-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.sql-table th {
+    background: #245b91;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.sql-table td {
+    padding: 13px;
+    border-bottom: 1px solid #30435b;
+    color: #dce7f3;
+}
+
+.sql-table tr:hover {
+    background: #192b43;
+}
+
+.sql-actions {
+    margin-top: 35px;
+    padding: 22px;
+    background: #192b43;
+    border-radius: 12px;
+}
+
+.sql-actions h3,
+.sql-queries h3 {
+    color: #69a9ff;
+    margin-top: 0;
+}
+
+#sqlMessage {
+    color: #69d6b3;
+    margin-top: 18px;
+}
+
+.sql-queries {
+    margin-top: 30px;
+}
+
+.sql-queries pre {
+    padding: 20px;
+    overflow-x: auto;
+    background: #091321;
+    border: 1px solid #263d59;
+    border-radius: 10px;
+    color: #8edfc4;
+    line-height: 1.7;
+}
+
+.sql-queries code {
+    font-family: Consolas, monospace;
+}
+
+@media (max-width: 600px) {
+    .sql-library {
+        padding: 18px;
+    }
+
+    .sql-header h2 {
+        font-size: 24px;
+    }
+
+    .sql-controls,
+    .sql-add-form {
+        flex-direction: column;
+    }
+
+    .sql-library input,
+    .sql-library button {
+        width: 100%;
+    }
+}
