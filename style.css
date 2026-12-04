@@ -817,7 +817,40 @@ main.container {
     color: white;
     padding: 14px;
     text-align: left;
+.sql-examples {
+    background: #0b1728;
+    border: 1px solid #29415d;
+    border-radius: 12px;
+    margin: 15px 0;
+    overflow: hidden;
 }
+
+.sql-examples summary {
+    padding: 18px 24px;
+    color: #69a9ff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.sql-examples summary::after {
+    content: "+";
+    float: right;
+    font-size: 24px;
+}
+
+.sql-examples[open] summary::after {
+    content: "−";
+}
+
+.sql-examples pre {
+    margin: 0;
+    padding: 20px 24px;
+    overflow-x: auto;
+    color: #8ee6cb;
+    border-top: 1px solid #29415d;
+}}
 
 .sql-table td {
     padding: 13px;
