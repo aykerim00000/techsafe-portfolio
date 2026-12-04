@@ -564,3 +564,13 @@ function deleteTwoBooks() {
 
 // Запуск библиотеки
 document.addEventListener("DOMContentLoaded", renderBooks);
+// Делаем функции доступными для HTML-кнопок
+window.searchBooks = searchBooks;
+window.showAllBooks = showAllBooks;
+window.sortBooks = sortBooks;
+window.showNewest = showNewest;
+window.addBook = addBook;
+window.updateThreeBooks = updateThreeBooks;
+window.deleteTwoBooks = deleteTwoBooks;
+window.removeBook = removeBook;
+window.renderBooks = renderBooks;
