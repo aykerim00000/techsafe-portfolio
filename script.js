@@ -197,7 +197,43 @@ if ("indexedDB" in window) {
         "Браузер не поддерживает IndexedDB.";
 }
 // Обратная связь
+// ОТЗЫВЫ ПОСЕТИТЕЛЕЙ
+
 const feedbackForm = document.getElementById("feedbackForm");
+const reviewsList = document.getElementById("reviewsList");
+
+function showReviews() {
+    if (!reviewsList) return;
+
+    const reviews = JSON.parse(
+        localStorage.getItem("feedbackMessages") || "[]"
+    );
+
+    reviewsList.innerHTML = "";
+
+    if (reviews.length === 0) {
+        reviewsList.textContent = "Пока отзывов нет. Будьте первым!";
+        return;
+    }
+
+    reviews.slice().reverse().forEach(review => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const name = document.createElement("h3");
+        name.textContent = review.name;
+
+        const message = document.createElement("p");
+        message.textContent = review.message;
+
+        const date = document.createElement("div");
+        date.className = "review-date";
+        date.textContent = review.date;
+
+        card.append(name, message, date);
+        reviewsList.appendChild(card);
+    });
+}
 
 if (feedbackForm) {
     feedbackForm.addEventListener("submit", function(event) {
@@ -207,37 +243,38 @@ if (feedbackForm) {
         const email = document.getElementById("visitorEmail").value.trim();
         const message = document.getElementById("visitorMessage").value.trim();
         const consent = document.getElementById("visitorConsent").checked;
+
         const status = document.getElementById("feedbackStatus");
 
         if (!consent) {
-            status.textContent = "Необходимо дать согласие на сохранение сообщения.";
+            status.textContent = "Необходимо дать согласие.";
             return;
         }
 
-        const feedback = {
+        const reviews = JSON.parse(
+            localStorage.getItem("feedbackMessages") || "[]"
+        );
+
+        reviews.push({
             name: name,
             email: email,
             message: message,
             date: new Date().toLocaleString()
-        };
-
-        const savedMessages = JSON.parse(
-            localStorage.getItem("feedbackMessages") || "[]"
-        );
-
-        savedMessages.push(feedback);
+        });
 
         localStorage.setItem(
             "feedbackMessages",
-            JSON.stringify(savedMessages)
+            JSON.stringify(reviews)
         );
 
-        status.textContent = "Сообщение успешно сохранено! Спасибо.";
+        status.textContent = "Спасибо! Ваш отзыв добавлен.";
 
         feedbackForm.reset();
+        showReviews();
     });
 }
 
+showReviews();
 // 2. Счётчик проектов
 const projectCards = document.querySelectorAll(".project-card");
 const projectCount = document.getElementById("projectCount");
