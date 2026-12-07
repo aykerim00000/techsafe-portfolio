@@ -197,7 +197,7 @@ if ("indexedDB" in window) {
         "Браузер не поддерживает IndexedDB.";
 }
 // Обратная связь
-// ОТЗЫВЫ ПОСЕТИТЕЛЕЙ
+// ОБРАТНАЯ СВЯЗЬ И ОТОБРАЖЕНИЕ ОТЗЫВОВ
 
 const feedbackForm = document.getElementById("feedbackForm");
 const reviewsList = document.getElementById("reviewsList");
@@ -212,7 +212,7 @@ function showReviews() {
     reviewsList.innerHTML = "";
 
     if (reviews.length === 0) {
-        reviewsList.textContent = "Пока отзывов нет. Будьте первым!";
+        reviewsList.textContent = "Пока отзывов нет.";
         return;
     }
 
@@ -220,17 +220,16 @@ function showReviews() {
         const card = document.createElement("div");
         card.className = "review-card";
 
-        const name = document.createElement("h3");
-        name.textContent = review.name;
+        const title = document.createElement("h3");
+        title.textContent = review.name;
 
         const message = document.createElement("p");
         message.textContent = review.message;
 
-        const date = document.createElement("div");
-        date.className = "review-date";
+        const date = document.createElement("small");
         date.textContent = review.date;
 
-        card.append(name, message, date);
+        card.append(title, message, date);
         reviewsList.appendChild(card);
     });
 }
@@ -256,20 +255,17 @@ if (feedbackForm) {
         );
 
         reviews.push({
-            name: name,
-            email: email,
-            message: message,
+            name,
+            email,
+            message,
             date: new Date().toLocaleString()
         });
 
-        localStorage.setItem(
-            "feedbackMessages",
-            JSON.stringify(reviews)
-        );
+        localStorage.setItem("feedbackMessages", JSON.stringify(reviews));
 
-        status.textContent = "Спасибо! Ваш отзыв добавлен.";
-
+        status.textContent = "Спасибо! Отзыв добавлен.";
         feedbackForm.reset();
+
         showReviews();
     });
 }
